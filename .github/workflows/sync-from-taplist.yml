@@ -1,0 +1,27 @@
+name: Trial sync from the tap list site
+# TRIAL ONLY: keeps events.json (and event photos) here identical to the live calendar in noslodot/brewhouse-taplist.
+# Every 30 minutes, and by hand. Delete this file and .github/scripts/sync-from-taplist.sh when the calendar moves here for real.
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: facebook-weekly
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Copy the live calendar here
+        id: sync
+        run: bash .github/scripts/sync-from-taplist.sh
+      - name: Rebuild the site
+        if: steps.sync.outputs.changed == 'true'
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent || true
+        env: { GH_TOKEN: "${{ github.token }}" }

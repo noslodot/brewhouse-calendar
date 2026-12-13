@@ -1,0 +1,99 @@
+name: Weekly Facebook post
+# The rhythm: Saturday 5 PM Pacific a draft of the COMING Monday-to-Sunday week is written and emailed to the approver.
+# A person approves it on the phone (Staff App > Facebook post). Sunday 10 AM Pacific an APPROVED post goes to the Facebook Page.
+# Nothing is ever posted without an approval.
+#   GitHub's clock is UTC, so each time is listed twice (winter and summer time) and the scripts check the real Pacific time themselves:
+#     Saturday 5 PM Pacific = Sunday 01:00 UTC (winter) or 00:00 UTC (summer).
+#     Sunday 10 AM Pacific = Sunday 18:00 UTC (winter) or 17:00 UTC (summer). The hourly Sunday runs also catch a draft or a post that an earlier run missed,
+#     because GitHub's scheduler can run late or skip a run.
+on:
+  schedule:
+    - cron: '0 0 * * 0'
+    - cron: '0 1 * * 0'
+    - cron: '0 17-23 * * 0'
+  push:
+    branches: [main]
+    paths: ['facebook-request.json']
+  workflow_dispatch:
+    inputs:
+      now:
+        description: 'Testing only: pretend it is this time (ISO, e.g. 2026-12-20T01:00:00Z)'
+        required: false
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: facebook-weekly
+  cancel-in-progress: false
+jobs:
+  weekly:
+    # Runs on the schedule (and by hand). Writes the draft, emails it, and posts anything approved whose time has come.
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      FB_NOW: ${{ inputs.now }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Write the coming week's draft
+        run: node .github/scripts/facebook-weekly.mjs draft .
+      - name: Save it
+        run: bash .github/scripts/commit-facebook.sh "Facebook weekly draft"
+      - name: Email the draft to whoever approves it
+        run: node .github/scripts/facebook-weekly.mjs notify .
+        env:
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          FACEBOOK_MAIL_FROM: ${{ vars.FACEBOOK_MAIL_FROM }}
+          FACEBOOK_DRAFT_TO: ${{ vars.FACEBOOK_DRAFT_TO }}
+      - name: Save that it was emailed
+        if: always()
+        run: bash .github/scripts/commit-facebook.sh "Facebook weekly draft - emailed"
+      - name: Is an approved post due?
+        id: claim
+        run: node .github/scripts/facebook-weekly.mjs claim .
+      - name: Record that it is being sent
+        if: steps.claim.outputs.go == 'true'
+        run: bash .github/scripts/commit-facebook.sh "Facebook post - sending"
+      - name: Post to the Facebook Page
+        if: steps.claim.outputs.go == 'true'
+        run: node .github/scripts/facebook-weekly.mjs send .
+        env:
+          FB_WEEK: ${{ steps.claim.outputs.week }}
+          FACEBOOK_PAGE_ID: ${{ vars.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+      - name: Record the result
+        if: always()
+        run: bash .github/scripts/commit-facebook.sh "Facebook post - result"
+      - name: Rebuild the site
+        if: always()
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent || true
+        env: { GH_TOKEN: "${{ github.token }}" }
+  post:
+    # Runs when the phone tapped "Post now" (a late approval, after Sunday 10 AM): facebook-request.json was committed.
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Claim the approved post (only one run can)
+        id: claim
+        run: node .github/scripts/facebook-weekly.mjs claim .
+      - name: Record that it is being sent
+        if: steps.claim.outputs.go == 'true'
+        run: bash .github/scripts/commit-facebook.sh "Facebook post - sending"
+      - name: Post to the Facebook Page
+        if: steps.claim.outputs.go == 'true'
+        run: node .github/scripts/facebook-weekly.mjs send .
+        env:
+          FB_WEEK: ${{ steps.claim.outputs.week }}
+          FACEBOOK_PAGE_ID: ${{ vars.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+      - name: Record the result
+        if: always() && steps.claim.outputs.go == 'true'
+        run: bash .github/scripts/commit-facebook.sh "Facebook post - result"
+      - name: Rebuild the site
+        if: always()
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent || true
+        env: { GH_TOKEN: "${{ github.token }}" }
