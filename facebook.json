@@ -1,1 +1,18 @@
-{ "settings": { "link": "" }, "weeks": {} }
+{
+ "settings": {
+  "link": ""
+ },
+ "weeks": {
+  "2026-12-14": {
+   "status": "draft",
+   "message": "This week at McMillin Farm (Dec 14–20)\n\nSat, Dec 19\n• Seahawks at Eagles · 2 PM (Urban Secret Handmade Pizza Truck)\n\nDetails and the full calendar: https://mcmillincollective.com/events/",
+   "eventCount": 1,
+   "fbPostId": null,
+   "lastError": null,
+   "createdAt": "2026-12-14T06:55:59.651Z",
+   "approvedAt": null,
+   "postedAt": null
+  }
+ },
+ "updated": "2026-12-14T06:55:59.651Z"
+}
