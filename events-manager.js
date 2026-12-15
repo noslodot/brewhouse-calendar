@@ -162,6 +162,7 @@
     root.innerHTML = '<div class="m">' + hdrHTML('Events Manager') +
       '<button class="btn pri wide" data-act="add">+ Add event</button><a class="btn wide" href="events-preview.html" data-act="preview">Preview Calendar</a>' +
       '<a class="btn wide" href="facebook-manage.html" data-act="facebook">Facebook post' + (fbWaiting ? ' \u00b7 waiting for you' : '') + '</a>' +
+      '<a class="btn wide" href="holidays-manage.html" data-act="holidays">Holiday hours</a>' +
       statusHTML() +
       '<h2>Coming up (' + up.length + ')</h2>' +
       (up.length ? upcomingHTML(up) : '<p class="help">Nothing coming up. Tap + Add event.</p>') +

@@ -1,0 +1,28 @@
+name: Facebook pictures
+# Runs when the phone tapped Refresh Calendar: it read the calendar again, marked this week's generated pictures out of date, and committed
+# facebook-pictures-request.json. This remakes them (a picture a person chose is never touched) and saves them, so the phone screen can show them.
+on:
+  push:
+    branches: [main]
+    paths: ['facebook-pictures-request.json']
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: facebook-weekly
+  cancel-in-progress: false
+jobs:
+  pictures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Make the pictures
+        run: bash .github/scripts/make-pictures.sh
+      - name: Save them
+        run: bash .github/scripts/commit-facebook.sh "Facebook pictures - remade"
+      - name: Rebuild the site
+        if: always()
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent || true
+        env: { GH_TOKEN: "${{ github.token }}" }

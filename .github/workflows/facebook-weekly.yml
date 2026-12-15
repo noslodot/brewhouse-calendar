@@ -1,7 +1,7 @@
 name: Weekly Facebook post
 # The rhythm: Saturday 5 PM Pacific a draft of the COMING Monday-to-Sunday week is written and emailed to the approver.
 # A person approves it on the phone (Staff App > Facebook post). Sunday 10 AM Pacific an APPROVED post goes to the Facebook Page.
-# Nothing is ever posted without an approval.
+# Nothing is ever posted without an approval. Each post goes to BOTH Pages (Brewhouse and Collective), Facebook and Instagram, each with its own picture.
 #   GitHub's clock is UTC, so each time is listed twice (winter and summer time) and the scripts check the real Pacific time themselves:
 #     Saturday 5 PM Pacific = Sunday 01:00 UTC (winter) or 00:00 UTC (summer).
 #     Sunday 10 AM Pacific = Sunday 18:00 UTC (winter) or 17:00 UTC (summer). The hourly Sunday runs also catch a draft or a post that an earlier run missed,
@@ -38,6 +38,8 @@ jobs:
         with: { ref: main }
       - name: Write the coming week's draft
         run: node .github/scripts/facebook-weekly.mjs draft .
+      - name: Make the pictures (only if one is missing)
+        run: bash .github/scripts/make-pictures.sh
       - name: Save it
         run: bash .github/scripts/commit-facebook.sh "Facebook weekly draft"
       - name: Email the draft to whoever approves it
@@ -55,13 +57,17 @@ jobs:
       - name: Record that it is being sent
         if: steps.claim.outputs.go == 'true'
         run: bash .github/scripts/commit-facebook.sh "Facebook post - sending"
-      - name: Post to the Facebook Page
+      - name: Post to both Pages and both Instagram accounts
         if: steps.claim.outputs.go == 'true'
         run: node .github/scripts/facebook-weekly.mjs send .
         env:
           FB_WEEK: ${{ steps.claim.outputs.week }}
-          FACEBOOK_PAGE_ID: ${{ vars.FACEBOOK_PAGE_ID }}
-          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          FACEBOOK_BREWHOUSE_PAGE_ID: ${{ vars.FACEBOOK_BREWHOUSE_PAGE_ID }}
+          FACEBOOK_BREWHOUSE_PAGE_TOKEN: ${{ secrets.FACEBOOK_BREWHOUSE_PAGE_TOKEN }}
+          INSTAGRAM_BREWHOUSE_ID: ${{ vars.INSTAGRAM_BREWHOUSE_ID }}
+          FACEBOOK_COLLECTIVE_PAGE_ID: ${{ vars.FACEBOOK_COLLECTIVE_PAGE_ID }}
+          FACEBOOK_COLLECTIVE_PAGE_TOKEN: ${{ secrets.FACEBOOK_COLLECTIVE_PAGE_TOKEN }}
+          INSTAGRAM_COLLECTIVE_ID: ${{ vars.INSTAGRAM_COLLECTIVE_ID }}
       - name: Record the result
         if: always()
         run: bash .github/scripts/commit-facebook.sh "Facebook post - result"
@@ -71,6 +77,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
   post:
     # Runs when the phone tapped "Post now" (a late approval, after Sunday 10 AM): facebook-request.json was committed.
+    # (Refresh Calendar has its own workflow, facebook-pictures.yml.)
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -83,13 +90,17 @@ jobs:
       - name: Record that it is being sent
         if: steps.claim.outputs.go == 'true'
         run: bash .github/scripts/commit-facebook.sh "Facebook post - sending"
-      - name: Post to the Facebook Page
+      - name: Post to both Pages and both Instagram accounts
         if: steps.claim.outputs.go == 'true'
         run: node .github/scripts/facebook-weekly.mjs send .
         env:
           FB_WEEK: ${{ steps.claim.outputs.week }}
-          FACEBOOK_PAGE_ID: ${{ vars.FACEBOOK_PAGE_ID }}
-          FACEBOOK_PAGE_TOKEN: ${{ secrets.FACEBOOK_PAGE_TOKEN }}
+          FACEBOOK_BREWHOUSE_PAGE_ID: ${{ vars.FACEBOOK_BREWHOUSE_PAGE_ID }}
+          FACEBOOK_BREWHOUSE_PAGE_TOKEN: ${{ secrets.FACEBOOK_BREWHOUSE_PAGE_TOKEN }}
+          INSTAGRAM_BREWHOUSE_ID: ${{ vars.INSTAGRAM_BREWHOUSE_ID }}
+          FACEBOOK_COLLECTIVE_PAGE_ID: ${{ vars.FACEBOOK_COLLECTIVE_PAGE_ID }}
+          FACEBOOK_COLLECTIVE_PAGE_TOKEN: ${{ secrets.FACEBOOK_COLLECTIVE_PAGE_TOKEN }}
+          INSTAGRAM_COLLECTIVE_ID: ${{ vars.INSTAGRAM_COLLECTIVE_ID }}
       - name: Record the result
         if: always() && steps.claim.outputs.go == 'true'
         run: bash .github/scripts/commit-facebook.sh "Facebook post - result"
