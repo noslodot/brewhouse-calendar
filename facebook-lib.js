@@ -84,11 +84,18 @@
   }
   /* The day groups of a week with events, in date order, with the holiday lines in their place:
        Dec 24–25 / • Closed for Christmas Eve and Christmas Day      Sat, Dec 26 / • Open at noon      Sun, Feb 14 / • Open noon–8 PM for Valentine's Day */
+  /* An event's description, under its line: the calendar's own words on one line, so "$5 pints during the game." reaches the post.
+     Cut at a word with "…" past 200 characters. */
+  function descOf(e) {
+    var t = String(e.desc || '').replace(/\s+/g, ' ').trim();
+    if (t.length > 200) t = t.slice(0, 199).replace(/\s+\S*$/, '') + '…';
+    return t;
+  }
   function dayEntries(events, weekStart, n) {
     var lib = L(), h = H(), weekEnd = addDays(weekStart, 6), out = [];
     events.forEach(function (e) {
       var bits = [lib.fmtRange(e.start, e.end), e.cost].filter(Boolean);
-      out.push({ date: e.date, order: 1, heading: lib.lastDay(e) !== e.date ? runHeading(e) : dayHeading(e.date), line: '• ' + e.title + (bits.length ? ' · ' + bits.join(' · ') : '') + (e.also ? ' (' + e.also + ')' : '') });
+      out.push({ date: e.date, order: 1, heading: lib.lastDay(e) !== e.date ? runHeading(e) : dayHeading(e.date), line: '• ' + e.title + (bits.length ? ' · ' + bits.join(' · ') : '') + (e.also ? ' (' + e.also + ')' : '') + (descOf(e) ? '\n' + descOf(e) : '') });
     });
     n.closed.forEach(function (r) {
       out.push({ date: r.from, order: 0, heading: r.from === r.to ? dayHeading(r.from) : shortDay(r.from) + '–' + (L().dateParts(r.from).monthKey === L().dateParts(r.to).monthKey ? L().dateParts(r.to).day : shortDay(r.to)), line: '• Closed for ' + h.listWord(r.names) });
