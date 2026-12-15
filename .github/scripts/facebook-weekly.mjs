@@ -183,7 +183,7 @@ if (mode === 'draft') {
     save(d); console.error(wk.lastError); process.exitCode = 1;
   }
 } else if (mode === 'notify') {
-  const pass = process.env.GMAIL_APP_PASSWORD, from = String(process.env.FACEBOOK_MAIL_FROM || '').trim();
+  const pass = String(process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, ''), from = String(process.env.FACEBOOK_MAIL_FROM || '').trim();
   const to = String(process.env.FACEBOOK_DRAFT_TO || '').split(',').map((x) => x.trim()).filter(Boolean);
   if (!pass || !from || !to.length) { console.log('Approval email is not set up (needs GMAIL_APP_PASSWORD, FACEBOOK_MAIL_FROM and FACEBOOK_DRAFT_TO). No email sent.'); process.exit(0); }
   if (![from, ...to].every(validAddress)) { console.error('Approval email NOT sent: FACEBOOK_MAIL_FROM or FACEBOOK_DRAFT_TO is not a plain email address.'); process.exit(1); }
