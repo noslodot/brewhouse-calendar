@@ -5,11 +5,11 @@
  "weeks": {
   "2026-12-14": {
    "status": "draft",
-   "message": "This week at McMillin Farm (Dec 14–20)\n\nSat, Dec 19\n• Seahawks at Eagles · 2 PM (Urban Secret Handmade Pizza Truck)\n\nOpen Wednesday to Sunday, noon to 8 PM.\n\nDetails and the full calendar: https://mcmillinbrew.com/events/",
+   "message": "This week at McMillin Farm (Dec 14–20)\n\nSat, Dec 19\n• Seahawks at Eagles · 2 PM (Urban Secret Handmade Pizza Truck)\nShown on the 20-foot screen. $5 pints during the game.\n\nOpen Wednesday to Sunday, noon to 8 PM.\n\nDetails and the full calendar: https://mcmillinbrew.com/events/",
    "eventCount": 1,
    "fbPostId": null,
    "lastError": null,
-   "createdAt": "2026-12-15T06:49:53.063Z",
+   "createdAt": "2026-12-15T07:00:00.570Z",
    "approvedAt": null,
    "postedAt": null,
    "noticeCount": 0,
@@ -27,8 +27,9 @@
    },
    "extras": [],
    "removed": [],
-   "leftOut": []
+   "leftOut": [],
+   "picturesStale": true
   }
  },
- "updated": "2026-12-15T06:50:04.219Z"
+ "updated": "2026-12-15T07:00:00.570Z"
 }
