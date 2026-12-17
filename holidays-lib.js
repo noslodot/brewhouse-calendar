@@ -89,6 +89,12 @@
       : 'Open ' + daysWord(h.days, false) + ', ' + rangeWord(h.open, h.close, ' to ') + '.';
   }
 
+  /* True for an ordinary week: no closed day and no limited-hours day. The standing "Open Wednesday to Sunday" line is only said in those weeks;
+     in a week with a closure (Christmas, Thanksgiving) it would contradict the day-by-day lines, which already say when the Brewhouse is open. */
+  function usualWeek(weekStart, cfg) {
+    return !weekItems(weekStart, cfg).some(function (it) { return it.kind === 'closed' || it.kind === 'limited'; });
+  }
+
   function holidaysOn(date, cfg) {
     var y = +date.slice(0, 4), c = clean(cfg), out = [];
     HOLIDAYS.forEach(function (def) { if (def.on(y) === date) out.push(def); });
@@ -145,7 +151,7 @@
   }
 
   var api = { DAY_NAMES: DAY_NAMES, DEFAULT_HOURS: DEFAULT_HOURS, MODES: MODES, HOLIDAYS: HOLIDAYS, clean: clean, timeWord: timeWord, rangeWord: rangeWord, daysWord: daysWord,
-    hoursLine: hoursLine, weekItems: weekItems, notices: notices, listWord: listWord, nextDate: nextDate, itemOf: itemOf, validTime: validTime, addDays: addDays, dowOf: dowOf };
+    hoursLine: hoursLine, usualWeek: usualWeek, weekItems: weekItems, notices: notices, listWord: listWord, nextDate: nextDate, itemOf: itemOf, validTime: validTime, addDays: addDays, dowOf: dowOf };
   root.HolidaysLib = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

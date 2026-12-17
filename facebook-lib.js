@@ -123,7 +123,8 @@
     } else {
       noticeSentences(n).forEach(function (t) { lines.push(t, ''); });
     }
-    lines.push(h.hoursLine(cfg), '', 'Details and the full calendar: ' + (link || DEFAULT_LINK));
+    if (h.usualWeek(weekStart, cfg)) lines.push(h.hoursLine(cfg), '');   // not said in a week with a closed or limited day: the day lines already say it
+    lines.push('Details and the full calendar: ' + (link || DEFAULT_LINK));
     return lines.join('\n');
   }
   /* The text for one Page. The box on the phone holds the Brewhouse version; the Collective gets the same words with three differences:

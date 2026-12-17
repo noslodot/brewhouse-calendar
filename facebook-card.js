@@ -60,7 +60,7 @@
     var rows = all.slice(0, CAP).map(function (x) { return x.html; }).join('') + (extra ? '<div class="more">+ ' + extra + ' more on the full calendar</div>' : '');
     var link = String(theme === 'coll' ? F.COLLECTIVE_LINK : F.DEFAULT_LINK).replace(/^https?:\/\//, '').replace(/\/+$/, '');
     var greet = n.greeting ? '<div class="greet"><i>' + esc(n.greeting) + '</i> from all of us at <b>' + esc(theme === 'coll' ? F.COLL_NAME : F.BREW_NAME) + '</b>.</div>' : '';
-    var hrs = theme === 'brew' ? '<div class="hrs">' + esc(H.hoursLine(opts.holidays, true)) + '</div>' : '';
+    var hrs = theme === 'brew' && H.usualWeek(opts.weekStart, opts.holidays) ? '<div class="hrs">' + esc(H.hoursLine(opts.holidays, true)) + '</div>' : '';
     var head = (t.logo && opts.logo) ? '<img class="logo" src="' + esc(opts.logo) + '" alt="">' : '<div class="wordmark">McMillin Farm<br>Collective</div>';
     var css = '*{box-sizing:border-box;margin:0;padding:0}' +
       'html,body{width:1080px;height:1350px;background:' + t.bg + ';color:' + t.fg + ';font-family:Arial,"Liberation Sans",Helvetica,sans-serif}' +
