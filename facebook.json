@@ -44,15 +44,15 @@
    }
   },
   "2026-12-21": {
-   "status": "posting",
+   "status": "posted",
    "message": "This week at McMillin Farm (Dec 21–27)\n\nMerry Christmas from all of us at McMillin Farm Brewhouse.\n\nWed, Dec 23\n• Open Wednesday only this week\nWednesday, December 23 is the only weekday the Brewhouse is open this week.\n\nDec 24–25\n• Closed for Christmas Eve and Christmas Day\n\nSat, Dec 26\n• Open at noon\n\nDetails and the full calendar: https://mcmillinbrew.com/events/",
    "eventCount": 1,
    "noticeCount": 2,
-   "fbPostId": null,
+   "fbPostId": "628959790302615_122196781466855014",
    "lastError": null,
    "createdAt": "2026-12-20T03:00:22.107Z",
    "approvedAt": "2026-12-20T03:06:25.163Z",
-   "postedAt": null,
+   "postedAt": "2026-12-20T20:26:31.496Z",
    "extras": [],
    "removed": [],
    "leftOut": [],
@@ -68,8 +68,22 @@
      "fitted": ""
     }
    },
-   "notifiedAt": "2026-12-20T03:00:26.630Z"
+   "notifiedAt": "2026-12-20T03:00:26.630Z",
+   "results": {
+    "brew-fb": {
+     "id": "628959790302615_122196781466855014"
+    },
+    "brew-ig": {
+     "id": "18107933102456729"
+    },
+    "coll-fb": {
+     "id": "644401222086553_122199545576852486"
+    },
+    "coll-ig": {
+     "id": "17919458838572372"
+    }
+   }
   }
  },
- "updated": "2026-12-20T20:26:29.997Z"
+ "updated": "2026-12-20T20:26:31.496Z"
 }
