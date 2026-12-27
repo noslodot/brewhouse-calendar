@@ -83,7 +83,33 @@
      "id": "17919458838572372"
     }
    }
+  },
+  "2026-12-28": {
+   "status": "draft",
+   "message": "This week at McMillin Farm (Dec 28 – Jan 3)\n\nHappy New Year from all of us at McMillin Farm Brewhouse.\n\nDec 31–Jan 1\n• Closed for New Year’s Eve and New Year’s Day\n\nSat, Jan 2\n• Open at noon\n\nSun, Jan 3\n• Seahawks at Panthers · 10 AM (Urban Secret Pizza Truck)\nShown on the 20-foot screen. $5 pints during the game.\n\nDetails and the full calendar: https://mcmillinbrew.com/events/",
+   "eventCount": 1,
+   "noticeCount": 2,
+   "fbPostId": null,
+   "lastError": null,
+   "createdAt": "2026-12-27T03:41:38.284Z",
+   "approvedAt": null,
+   "postedAt": null,
+   "extras": [],
+   "removed": [],
+   "leftOut": [],
+   "pictures": {
+    "brew": {
+     "src": "default",
+     "path": "facebook-img/2026-12-28-brew.jpg",
+     "fitted": ""
+    },
+    "coll": {
+     "src": "default",
+     "path": "facebook-img/2026-12-28-coll.jpg",
+     "fitted": ""
+    }
+   }
   }
  },
- "updated": "2026-12-20T20:26:31.496Z"
+ "updated": "2026-12-27T03:41:41.051Z"
 }
